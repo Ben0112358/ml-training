@@ -174,3 +174,39 @@ def test_blank_orchestrator_reply_raises():
             rows=[{"left": "draft", "middle": "final"}],
             new_text="new draft",
         )
+
+
+def test_whitespace_only_row_fields_make_the_row_incomplete():
+    writer = ProtocolWriter().fit()
+    backend = FakeModel()
+    writer.predict(
+        backend,
+        mode="writing",
+        rows=[
+            {"left": "  \n", "middle": "done zero"},
+            {"left": "raw one", "middle": "\t "},
+            {"left": "raw two", "middle": "done two"},
+        ],
+        new_text="today",
+    )
+    row_prompts = [prompt for prompt, _ in backend.calls[:-1]]
+    assert len(row_prompts) == 1
+    assert "raw two" in row_prompts[0]
+
+
+def test_none_row_fields_make_the_row_incomplete():
+    writer = ProtocolWriter().fit()
+    backend = FakeModel()
+    writer.predict(
+        backend,
+        mode="reviewing",
+        rows=[
+            {"left": None, "middle": "final zero"},
+            {"left": "draft one", "middle": None},
+            {"left": "draft two", "middle": "final two"},
+        ],
+        new_text="new draft",
+    )
+    row_prompts = [prompt for prompt, _ in backend.calls[:-1]]
+    assert len(row_prompts) == 1
+    assert "draft two" in row_prompts[0]
