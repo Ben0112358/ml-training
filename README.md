@@ -110,6 +110,24 @@ python -m ml_training.<project_name>
 
 ---
 
+## Inputs and outputs
+
+Each run reads one input file and writes one model artifact and one log file. All file names are keyed by `OUTPUT_SUFFIX`:
+
+- **Input**: `CLEAN_DATA_DIR/data_<OUTPUT_SUFFIX>.csv` (`.json` for `board_meeting_protocol`)
+- **Model artifact**: `MODEL_DIR/model_<OUTPUT_SUFFIX>.pkl`, written with `cloudpickle`
+- **Log file**: `LOGS_DIR/log_<OUTPUT_SUFFIX>.log`
+
+The directories must already exist; the training code does not create them. When these variables are not set, the Docker Compose files default to `CLEAN_DATA_DIR=data/clean`, `MODEL_DIR=models`, `LOGS_DIR=logs/training` (all under `ML_HOMELAB_ROOT`) and `OUTPUT_SUFFIX=<project_name>_local`.
+
+Expected input per project:
+
+- `dummy_project`: CSV whose first column is the feature and whose `target` column is the label.
+- `investing_allocation_optimizer`: CSV with a `Date` column; every other column holds one asset's per-period returns.
+- `board_meeting_protocol`: JSON marker file that must contain `"corpus": "none"`.
+
+---
+
 ## Adding a New Project
 1. Create a folder under `ml_training/` with your project name:
 
