@@ -15,6 +15,8 @@ def project_box_simplex(
     upper = np.asarray(upper, dtype=float)
     w = np.clip(np.asarray(raw, dtype=float), lower, upper)
 
+    if np.any(lower > upper):
+        raise ValueError("Infeasible weight bounds: lower exceeds upper")
     if lower.sum() > 1.0 + 1e-9 or upper.sum() < 1.0 - 1e-9:
         raise ValueError("Infeasible weight bounds: cannot sum to 1")
 
