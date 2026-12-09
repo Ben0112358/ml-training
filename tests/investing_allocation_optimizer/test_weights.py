@@ -24,6 +24,15 @@ def test_raises_value_error_when_upper_bounds_sum_below_one():
         )
 
 
+def test_raises_value_error_when_a_lower_bound_exceeds_its_upper_bound():
+    with pytest.raises(ValueError):
+        project_box_simplex(
+            np.array([0.5, 0.5]),
+            lower=np.array([0.6, 0.0]),
+            upper=np.array([0.4, 1.0]),
+        )
+
+
 def test_scales_down_weights_above_one_to_sum_one_within_bounds():
     lower = np.array([0.0, 0.0, 0.0])
     upper = np.array([0.5, 0.5, 0.5])
