@@ -74,11 +74,11 @@ docker-compose -f docker-compose.<project_name>.yaml -p "<project_name>_<mode>" 
 docker-compose -f docker-compose.<project_name>.yaml -p "<project_name>_<mode>" up
 ```
 
-For more control, the following can be exported:
+For more control, the following can be exported (directory paths are relative to `ML_HOMELAB_ROOT`, which is the only directory mounted into the container):
 ```bash
-export CLEAN_DATA_DIR=/path/to/clean
-export MODEL_DIR=/path/to/models
-export LOGS_DIR=/path/to/logs
+export CLEAN_DATA_DIR=data/clean
+export MODEL_DIR=models
+export LOGS_DIR=logs/training
 export OUTPUT_SUFFIX=some_suffix
 ```
 
@@ -90,19 +90,19 @@ Run `ml-training` locally with sensible defaults:
 
 ```bash
 export ML_HOMELAB_ROOT=/path/to/ml_homelab_root
-python -m ml_training.<project_name>
+poetry run python -m ml_training.<project_name>
 ```
 
 Or with more control over directories and outputs:
 
 ```bash
 export ML_HOMELAB_ROOT=/path/to/ml_homelab_root
-export CLEAN_DATA_DIR=/path/to/clean
-export MODEL_DIR=/path/to/models
-export LOGS_DIR=/path/to/logs
+export CLEAN_DATA_DIR=data/clean
+export MODEL_DIR=models
+export LOGS_DIR=logs/training
 export OUTPUT_SUFFIX=some_suffix
 
-python -m ml_training.<project_name>
+poetry run python -m ml_training.<project_name>
 ```
 
 **Notes**:
